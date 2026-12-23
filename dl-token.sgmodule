@@ -1,10 +1,11 @@
 #!name=达理登录 token 抓取(DL模块)
-#!desc=v6：精准抓 bmssoc2.p.hiiyun.com 请求头里的 token，用于粘贴到 ride智行 等配套 App 的「达理登录 token」输入框。日志显示 tk:完整值 @域名，无 token 时显示最近一次获取，只存本机、不外发。只读，不改请求。
+#!desc=v7：精准抓 bmssoc2.p.hiiyun.com 请求头里的 token（不是 ck），用于粘贴到 ride智行 等配套 App 的「达理登录 token」输入框。日志显示 [达理] tk:完整值 @域名，无 token 时显示最近一次获取，只存本机、不外发。只读，不改请求。
 #!author=助手
 
 [Script]
 # 精准匹配电铃(DL模块)后端域名，脚本内提取请求头 token 字段
-DLToken = type=http-request,pattern=^https?://bmssoc2\.p\.hiiyun\.com/,script-path=https://raw.githubusercontent.com/Zoe993/dl-token-capture/main/dl-token.js,requires-body=false
+# ?r=1 为缓存刷新参数（非版本号），配合 script-update-interval 让更新及时生效
+DLToken = type=http-request,pattern=^https?://bmssoc2\.p\.hiiyun\.com/,script-path=https://raw.githubusercontent.com/Zoe993/dl-token-capture/main/dl-token.js?r=1,script-update-interval=600,requires-body=false
 
 [MITM]
 hostname = %APPEND% bmssoc2.p.hiiyun.com
