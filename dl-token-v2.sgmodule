@@ -1,0 +1,10 @@
+#!name=极核电铃 DL模块 凭证抓取
+#!desc=抓请求头里的完整Cookie(ck)，日志显示 ck:完整值；无Cookie时显示最近一次获取的值。只存本机、不外发。只读，不改请求。
+#!author=助手
+
+[Script]
+# 精准域名：按日志里实际抓到 ck 的请求域名收窄（copilot.tencent.com）
+DLToken = type=http-request,pattern=^https?://copilot\.tencent\.com/,script-path=https://raw.githubusercontent.com/Zoe993/dl-token-capture/main/dl-token-v2.js,requires-body=false
+
+[MITM]
+hostname = %APPEND% copilot.tencent.com
