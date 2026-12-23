@@ -1,0 +1,10 @@
+#!name=极核电铃 DL模块 凭证抓取
+#!desc=抓请求头里的完整Cookie(ck)，日志显示 ck:完整值 @域名；无Cookie时显示最近一次获取的值。只存本机、不外发。只读，不改请求。
+#!author=助手
+
+[Script]
+# 宽匹配所有请求，日志末尾 @域名 标出实际来源，便于确认小程序后端域名后再收窄
+DLToken = type=http-request,pattern=^https?://,script-path=https://raw.githubusercontent.com/Zoe993/dl-token-capture/main/dl-token-v3.js,requires-body=false
+
+[MITM]
+hostname = %APPEND% *
