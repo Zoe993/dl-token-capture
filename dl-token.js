@@ -1,5 +1,6 @@
-// 达理(DL模块/电岭) 登录 token 抓取脚本 (Surge) v5
-// 用途：抓「DL模块」小程序请求头里的 token，粘贴到「达理计量」等配套 App 的「达理登录 token」输入框。
+// 达理(DL模块/电岭) 登录 token 抓取脚本 (Surge) v6
+// 用途：抓「DL模块」小程序请求头里的 token，粘贴到「ride智行 / 达理计量」等配套 App 的「达理登录 token」输入框。
+// 精准域名：bmssoc2.p.hiiyun.com（实测 /api/Member/login_info、/api/Member/login_by_wxamp_phone）
 // 安全边界：只读，不改写请求、不联网、不外发、不做签到；仅存 $persistentStore。
 // 日志格式：[达理] tk:完整值 @域名；无 token 时显示最近一次获取到的值。
 // 通知节流：内容没变不通知；内容变了但距上次通知不足 60 秒也不通知。
@@ -67,8 +68,12 @@ function main() {
     }
     notifyThrottled(STORE_TK, token, '达理登录 Token');
     console.log('[达理] tk: ' + token + '  @' + host);
+  } else if (last) {
+    // 无 token 时显示最近一次获取到的值
+    console.log('[达理] tk（最近一次获取）: ' + last + (lastHost ? '  @' + lastHost : ''));
+  } else {
+    console.log('[达理] tk（最近一次获取）: 暂无记录');
   }
-  // 无 token 的噪声请求静默跳过，避免刷屏、干扰定位真实域名
 
   $done({});
 }
