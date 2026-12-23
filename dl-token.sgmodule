@@ -1,0 +1,11 @@
+#!name=极核电铃 DL模块 凭证抓取
+#!desc=抓「DL模块」小程序(深圳市尚彩轩电子科技有限公司)请求头里的完整Cookie(ck)，日志显示 ck:完整值，只存本机、不外发。只读，不改请求。
+#!author=助手
+
+[Script]
+# 未知小程序后端域名，先宽匹配所有请求，脚本内自动排除微信官方域名并提取 token/ck。
+# 抓到后日志会打印实际请求的 URL，可把 pattern 收窄成那个域名以降低开销。
+DLToken = type=http-request,pattern=^https?://,script-path=https://raw.githubusercontent.com/Zoe993/dl-token-capture/main/dl-token.js,requires-body=false
+
+[MITM]
+hostname = %APPEND% *
